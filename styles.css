@@ -365,7 +365,7 @@ textarea {
 /* Center Canvas */
 .canvas-stage {
   overflow-y: auto;
-  padding: 20px 28px 40px;
+  padding: 20px 24px 40px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -374,7 +374,7 @@ textarea {
 
 .canvas-meta {
   width: 100%;
-  max-width: 760px;
+  max-width: 960px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -388,12 +388,12 @@ textarea {
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-md);
-  padding: 22px;
+  padding: 24px;
   transition: max-width 0.22s ease;
 }
 
 .form-sheet.is-desktop {
-  max-width: 760px;
+  max-width: 960px;
 }
 
 .form-sheet.is-mobile {
@@ -870,7 +870,7 @@ body[data-dir="ltr"] .field-card.drop-end {
 
 /* Live Preview Dialog */
 .preview-dialog {
-  width: min(860px, 94vw);
+  width: min(960px, 94vw);
   max-height: 90vh;
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
@@ -924,7 +924,7 @@ body[data-dir="ltr"] .field-card.drop-end {
 }
 
 .preview-sheet.is-desktop {
-  max-width: 740px;
+  max-width: 880px;
 }
 
 .preview-sheet.is-mobile {
