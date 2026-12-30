@@ -1,412 +1,221 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>فرم‌ساز بصری نکو</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap">
-<style>
-:root{--bg:#F3F6FB;--sf:#fff;--ink:#0F1B33;--mu:#5B6B86;--ln:#D5DDEB;--ac:#2456E8;--as:#E4EBFD;--er:#B42318;--xb:#E4EBFD;--yb:#2456E8;--xg:#D5F5EE;--yg:#0F766E;--xa:#FEF3C7;--ya:#B45309;--xr:#FDE4E1;--yr:#B42318;--xv:#EDE4FD;--yv:#6D3FD0;color-scheme:light}
-@media(prefers-color-scheme:dark){:root{--bg:#0C1424;--sf:#121C31;--ink:#E6ECF8;--mu:#93A3C0;--ln:#24324F;--ac:#7C9BFF;--as:#1A2A55;--er:#FDA29B;--xb:#1A2A55;--yb:#7C9BFF;--xg:#0F3A36;--yg:#5EEAD4;--xa:#3A2E0E;--ya:#FBBF24;--xr:#3F1A17;--yr:#FDA29B;--xv:#2A1F4F;--yv:#B7A0FF;color-scheme:dark}}
-*{box-sizing:border-box;margin:0}
-body{font:400 15px/1.9 Vazirmatn,Tahoma,sans-serif;background:var(--bg);color:var(--ink)}
-main{max-width:none;margin:0;padding:24px 20px 60px}
-h1{font-size:clamp(24px,4.4vw,40px);line-height:1.4;font-weight:800;max-width:18em}
-.lead{color:var(--mu);max-width:42em;margin:8px 0 20px}
-.win{background:var(--sf);border:1px solid var(--ln);border-radius:12px;overflow:hidden}
-.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:8px 14px;border-bottom:1px solid var(--ln);font-size:13px;color:var(--mu)}
-.info{margin-inline-start:auto;background:var(--as);color:var(--ac);border-color:transparent;padding:3px 14px}
-.top{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:20px}
-.top .lead{margin-bottom:0}
-.info.big{margin:0;background:var(--ac);color:var(--sf);border-color:var(--ac);font-size:16px;padding:10px 26px;border-radius:12px;display:inline-flex;align-items:center;gap:8px;flex:none}
-.info.big:hover{filter:brightness(1.1);color:var(--sf)}
-.info.big span{font-size:20px;line-height:1}
-@keyframes bl{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--ac) 65%,transparent);transform:scale(1)}40%{transform:scale(1.06)}70%{box-shadow:0 0 0 16px transparent}100%{box-shadow:0 0 0 0 transparent;transform:scale(1)}}
-.info.blink{animation:bl 1.4s ease-out infinite}
-@media(prefers-reduced-motion:reduce){.info.blink{animation:none;box-shadow:0 0 0 4px var(--as)}}
-@media(max-width:700px){.info.big{width:100%;justify-content:center}}
-.bd{display:grid;grid-template-columns:260px minmax(0,1fr) 330px;height:max(660px,calc(100vh - 150px))}
-.side{padding:14px;border-inline-end:1px solid var(--ln);overflow:auto;min-height:0}
-.mid{display:flex;flex-direction:column;min-width:0;min-height:0;background:var(--bg)}
-.sp{display:flex;flex-direction:column;min-height:0;border-inline-start:1px solid var(--ln)}
-@media(max-width:1099px){.bd{grid-template-columns:minmax(0,1fr) 310px;grid-template-areas:"a a" "b c";height:auto}.side{grid-area:a;border:0;border-bottom:1px solid var(--ln);max-height:300px}.mid{grid-area:b}.sp{grid-area:c}.pal{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))!important}}
-@media(max-width:760px){.bd{grid-template-columns:minmax(0,1fr);grid-template-areas:"a" "b" "c"}.sp{border:0;border-top:1px solid var(--ln)}}
-h3{font-size:13px;font-weight:600;color:var(--mu);margin:2px 0 8px}
-.btn{font:600 12.5px Vazirmatn,Tahoma,sans-serif;border:1px solid var(--ln);background:var(--sf);color:var(--ink);border-radius:8px;padding:2px 11px;cursor:pointer}
-.btn:hover:not(:disabled){border-color:var(--ac);color:var(--ac)}
-.btn.on{background:var(--ac);border-color:var(--ac);color:var(--sf)}
-.btn:disabled{opacity:.45;cursor:default}
-.btn:focus-visible,.in:focus-visible,.ch:focus-visible,.sw:focus-visible,.seg button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
-.tools{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
-.in{width:100%;max-width:100%;font:400 13.5px Vazirmatn,Tahoma,sans-serif;padding:3px 10px;border:1px solid var(--ln);border-radius:8px;background:var(--bg);color:var(--ink)}
-textarea.in{resize:vertical}
-.pal{display:grid;gap:6px}
-.ch{display:flex;gap:8px;align-items:center;padding:5px 8px;border:1px solid var(--ln);border-radius:8px;font-size:13px;cursor:grab;position:relative;background:var(--sf)}
-.ch:hover{border-color:var(--ac)}
-.ch b{flex:none;min-width:30px;height:24px;display:grid;place-items:center;border-radius:6px;background:var(--as);color:var(--ac);font:700 11px ui-monospace,Consolas,monospace;direction:ltr}
-.ch small{position:absolute;z-index:3;inset-inline:0;top:100%;margin-top:3px;background:var(--ink);color:var(--bg);padding:5px 9px;border-radius:8px;font-size:12px;line-height:1.7;display:none;pointer-events:none}
-.ch:hover small,.ch:focus-visible small{display:block}
-.hint{color:var(--mu);font-size:13px}
-.seg{display:inline-flex;border:1px solid var(--ln);border-radius:9px;overflow:hidden}
-.seg button{border:0;background:var(--sf);color:var(--ink);font:600 12.5px Vazirmatn,Tahoma,sans-serif;padding:2px 12px;cursor:pointer}
-.seg button.on{background:var(--ac);color:var(--sf)}
-.mh2{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--ln);background:var(--sf)}
-.eye{display:inline-flex;align-items:center;gap:6px}
-.mscr{flex:1;min-height:0;overflow:auto;padding:14px}
-.fr{container-type:inline-size;width:100%;margin:0 auto;transition:max-width .25s}
-.fr.w1{max-width:560px}.fr.w2{max-width:340px}.fr.v1{max-width:700px}.fr.v2{max-width:380px}
-.g12{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:10px;align-content:start;min-height:200px;grid-auto-rows:minmax(64px,auto)}.g12.live{grid-auto-rows:auto}.gh{border:2px dashed var(--ac);border-radius:10px;background:var(--as);opacity:.75;pointer-events:none;min-height:40px}.gh.ln{min-height:0;height:6px;align-self:start;border-radius:3px}.gh.ln.e{align-self:end}
-.fd{grid-row:var(--lr);grid-column:var(--lc)/span var(--lw);min-width:0;position:relative;border:1px solid var(--ln);border-inline-start:4px solid var(--kf,var(--ln));border-radius:10px;padding:8px 12px 10px;background:var(--kb,var(--sf));cursor:pointer;transition:background .2s,border-color .2s}
-@container (max-width:991px){.fd{grid-row:var(--mr);grid-column:var(--mc)/span var(--mw)}}
-@container (max-width:575px){.fd{grid-row:var(--sr);grid-column:var(--sc)/span var(--sw)}}
-.g12.b-lg .fd{grid-row:var(--lr);grid-column:var(--lc)/span var(--lw)}.g12.b-md .fd{grid-row:var(--mr);grid-column:var(--mc)/span var(--mw)}.g12.b-sm .fd{grid-row:var(--sr);grid-column:var(--sc)/span var(--sw)}
-.fd.on{outline:2px solid var(--ac)}
-.fd label{display:block;font-size:12.5px;font-weight:600;color:var(--kf,var(--mu));margin-bottom:4px;padding-inline-end:22px;overflow-wrap:anywhere}
-.fd.sc label{font-size:15px;color:var(--ink)}
-.rq{color:var(--er)}
-.h{position:absolute;top:6px;inset-inline-end:10px;color:var(--mu);letter-spacing:-2px;cursor:grab;user-select:none}
-.cn{position:absolute;top:-10px;inset-inline-start:10px;background:var(--ac);color:var(--sf);border-radius:6px;padding:0 8px;font:600 11px/18px ui-monospace,Consolas,monospace;direction:ltr}
-.rz{position:absolute;top:0;bottom:0;inset-inline-end:-3px;width:12px;cursor:ew-resize;touch-action:none}
-.rz::after{content:"";position:absolute;top:50%;inset-inline-end:4px;width:3px;height:26px;margin-top:-13px;border-radius:2px;background:var(--ac);opacity:0}
-.fd:hover .rz::after,.fd.on .rz::after{opacity:.8}
-.bf::before,.af::before{content:"";position:absolute;top:0;bottom:0;width:3px;background:var(--ac);border-radius:2px}
-.bf::before{inset-inline-start:-7px}.af::before{inset-inline-end:-7px}
-.dz{grid-column:1/-1;border:2px dashed var(--ln);border-radius:12px;padding:60px 10px;text-align:center;color:var(--mu)}
-.bx{height:30px;border:1px solid var(--ln);border-radius:8px;background:var(--sf);display:flex;align-items:center;padding:0 10px;color:var(--mu);font-size:12px}
-.bx span{margin-inline-start:auto}
-.bx.t{height:54px;align-items:flex-start;padding-top:6px}
-.tg{width:38px;height:20px;border-radius:12px;background:var(--ln);position:relative}
-.tg i{position:absolute;top:2px;inset-inline-start:2px;width:16px;height:16px;border-radius:50%;background:var(--sf)}
-.mt{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
-.mt u{height:16px;background:var(--ln);border-radius:4px;opacity:.7}
-.fz{border:1.5px dashed var(--ln);border-radius:8px;padding:6px;text-align:center;font-size:12px;color:var(--mu);background:var(--sf)}
-.sec{height:2px;background:var(--kf,var(--ac));border-radius:2px;margin-top:4px}
-.tw{position:relative;display:inline-block;width:40px;height:22px}
-.tw input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
-.tw i{position:absolute;inset:0;border-radius:12px;background:var(--ln);pointer-events:none;transition:.2s}
-.tw i::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:16px;height:16px;border-radius:50%;background:var(--sf);transition:.2s}
-.tw input:checked+i{background:var(--ac)}
-.tw input:checked+i::after{inset-inline-start:21px}
-.tb{width:100%;border-collapse:separate;border-spacing:4px;table-layout:fixed;font-size:12px;color:var(--mu)}
-.k-b{--kb:var(--xb);--kf:var(--yb)}.k-g{--kb:var(--xg);--kf:var(--yg)}.k-a{--kb:var(--xa);--kf:var(--ya)}.k-r{--kb:var(--xr);--kf:var(--yr)}.k-v{--kb:var(--xv);--kf:var(--yv)}
-#spf{flex:1;min-height:0;overflow:auto;padding:12px 14px}
-.g2{display:grid;grid-template-columns:1fr;gap:4px;font-size:12.5px;color:var(--mu)}
-.ck{display:flex;gap:6px;align-items:center;color:var(--ink);font-size:13px}
-.nm{display:flex;gap:6px}
-.ov{background:var(--bg);border-radius:8px;padding:0 10px;color:var(--ink);font-size:13px}
-.ft{display:flex;gap:8px;align-items:center;padding:10px 14px;border-top:1px solid var(--ln)}
-.ft span{margin-inline-start:auto;font-size:13px;color:var(--mu)}
-.lk .side,.lk #spf,.lk .mscr{pointer-events:none;opacity:.55}
-.pl{display:block;font-size:13px;margin-bottom:6px;color:var(--mu)}
-.rw{display:grid;grid-template-columns:56px 1fr 78px;gap:8px;align-items:center;font-size:12.5px;margin-bottom:4px}
-.rw code{font:600 11.5px ui-monospace,Consolas,monospace;color:var(--ac);direction:ltr}
-.sw{width:26px;height:26px;border-radius:50%;border:2px solid var(--ln);cursor:pointer}
-.sw.on{border-color:var(--ink)}
-dialog{border:1px solid var(--ln);border-radius:16px;padding:0;width:min(680px,94vw);max-height:90vh;background:var(--sf);color:var(--ink);box-shadow:0 24px 70px rgba(0,0,0,.4)}
-dialog.pv{width:min(1600px,96vw)}
-dialog::backdrop{background:rgba(8,14,28,.62)}
-.mh{display:flex;align-items:flex-start;gap:12px;padding:18px 22px 10px}
-.mh h2{font-size:20px;font-weight:800;line-height:1.5}
-.mh p{font-size:13px;color:var(--mu)}
-.mh .btn{margin-inline-start:auto;flex:none}
-.mb{padding:4px 22px 20px;overflow:auto;max-height:calc(90vh - 100px);display:grid;gap:10px}
-.it{display:grid;grid-template-columns:36px 1fr;gap:14px;padding:12px 14px;border:1px solid var(--ln);border-radius:12px}
-.it .n{width:36px;height:36px;border-radius:10px;background:var(--as);color:var(--ac);display:grid;place-items:center;font-size:17px;font-weight:700}
-.it h4{font-size:14.5px;line-height:1.7}
-.it p{font-size:13px;color:var(--mu);line-height:1.9}
-.tag{display:inline-block;font-size:11.5px;border-radius:10px;padding:0 10px;margin-top:4px}
-.tag.ok{background:var(--xg);color:var(--yg)}
-.tag.be{background:var(--xa);color:var(--ya)}
-#frp{border:1px dashed var(--ln);border-radius:12px;padding:14px}
-#md{width:min(820px,94vw)}
-.dt{border:1px solid var(--ln);border-radius:12px;background:var(--sf)}
-.dt summary{cursor:pointer;padding:10px 16px;font-weight:600;font-size:14.5px;list-style:none;display:flex;align-items:center;gap:10px}
-.dt summary::-webkit-details-marker{display:none}
-.dt summary::before{content:"▸";color:var(--ac);font-size:12px;transition:transform .15s}
-.dt[open] summary::before{transform:rotate(90deg)}
-.dt summary:focus-visible{outline:2px solid var(--ac);outline-offset:2px;border-radius:10px}
-.dt .bdy{padding:0 18px 14px;font-size:13.5px;color:var(--mu);line-height:2}
-.dt ul{padding-inline-start:18px;margin:4px 0}
-.dt li{margin-bottom:3px}
-.dt b{color:var(--ink)}
-.k{font:600 11.5px ui-monospace,Consolas,monospace;background:var(--as);color:var(--ac);border-radius:5px;padding:0 6px;direction:ltr;display:inline-block;line-height:1.7}
-.dt pre{direction:ltr;text-align:left;background:var(--bg);border-radius:8px;padding:10px 14px;overflow:auto;font:12px/1.7 ui-monospace,Consolas,monospace;color:var(--ink);margin:6px 0}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>فرمساز حرفه‌ای نکو | Neco Form Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
 </head>
-<body>
-<main>
-<header class="top"><div><h1>فرم را بچین: بکش، کوچک و بزرگ کن، ببین</h1>
-<p class="lead">کنترلر را از راست بکش وسط فرم. با دسته‌ی لبه‌ی هر فیلد عرضش را عوض کن. مشخصات فیلد در ستون چپ پر می‌شود. با آیکون چشم همان چیدمان را با کنترل‌های واقعی ببین و توش تایپ کن.</p></div><button class="btn info big blink" id="inf"><span aria-hidden="true">ⓘ</span>توضیحات</button></header>
+<body data-font="iransans" data-dir="rtl" data-device="desktop">
+  <div class="studio-shell">
+    <!-- Clean Top Studio Toolbar (No title, no status badge, no logo icon) -->
+    <header class="topbar" role="banner">
+      <div class="topbar-controls">
+        <!-- Only Desktop & Mobile viewports -->
+        <div class="segmented" role="group" aria-label="حالت نمایش">
+          <button type="button" class="seg-btn is-active" data-device="desktop">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+            <span>دسکتاپ</span>
+          </button>
+          <button type="button" class="seg-btn" data-device="mobile">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M12 18h.01"/></svg>
+            <span>موبایل</span>
+          </button>
+        </div>
 
-<div class="win" id="win">
-  <div class="bar"><button class="btn" id="gr">⚙ تنظیمات</button><span>فرم درخواست مرخصی</span></div>
-  <div class="bd">
-    <aside class="side">
-      <div id="pa">
-        <h3>کنترلرها</h3>
-        <input class="in" type="search" id="q" placeholder="جستجو: تاریخ، جدول، فایل" aria-label="جستجوی کنترلر" style="margin-bottom:8px">
-        <div class="tools" id="cats"></div>
-        <div class="pal" id="pal"></div>
+        <!-- Curated 2-Font Selector: IRANSans & Vazirmatn -->
+        <label class="font-picker" aria-label="انتخاب فونت">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg>
+          <select id="fontSelect">
+            <option value="iransans">فونت: ایران‌سنس</option>
+            <option value="vazirmatn">فونت: وزیرمتن</option>
+          </select>
+        </label>
       </div>
-      <div id="st" hidden>
-        <button class="btn" id="bk" style="margin-bottom:10px">› کنترلرها</button>
-        <div id="pl"></div>
+
+      <div class="topbar-end">
+        <button id="previewBtn" type="button" class="btn btn-secondary">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          <span>پیش‌نمایش زنده</span>
+        </button>
+        <button id="saveBtn" type="button" class="btn btn-primary">ذخیره فرم</button>
       </div>
-    </aside>
-    <section class="mid">
-      <div class="mh2">
-        <button class="btn eye" id="ey" aria-label="پیش‌نمایش زنده"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>پیش‌نمایش</button>
-        <div class="seg" id="bps" role="group" aria-label="اندازه‌ی صفحه برای ویرایش"><button data-b="lg" class="on">دسکتاپ</button><button data-b="md">تبلت</button><button data-b="sm">موبایل</button></div>
-        <span class="hint" id="bpn"></span><button class="btn" id="rs" hidden>بازنشانی از دسکتاپ</button>
-      </div>
-      <div class="mscr" id="ms"><div class="fr" id="fr"><div class="g12 b-lg" id="cv"></div></div></div>
-    </section>
-    <aside class="sp">
-      <div id="spf"></div>
-      <div class="ft"><button class="btn on" id="sv">ذخیره</button><button class="btn" id="ed">ویرایش</button><span id="stt">در حال ویرایش</span></div>
-    </aside>
+    </header>
+
+    <!-- Main 3-Pane Studio Workspace -->
+    <main class="workspace">
+      <!-- Start Panel: Centered Controllers Palette (No category filter pills) -->
+      <aside class="panel palette-panel" aria-label="کنترلرها">
+        <div class="panel-header">
+          <h2 class="panel-title">کنترلرها</h2>
+          <span class="panel-hint">بکشید یا کلیک کنید</span>
+        </div>
+        <div class="search-wrap">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="paletteSearch" type="search" placeholder="جستجوی کنترلر..." aria-label="جستجوی کنترلر" />
+        </div>
+        <div id="paletteList" class="palette-grid"></div>
+      </aside>
+
+      <!-- Center Panel: Max-2-Column Form Canvas -->
+      <section class="canvas-stage" aria-label="بوم طراحی فرم">
+        <div class="canvas-meta">
+          <span id="layoutHint" class="canvas-hint">چیدمان دسکتاپ: حداکثر ۲ ستون در هر ردیف</span>
+          <span id="fieldCount" class="canvas-count">۵ فیلد</span>
+        </div>
+
+        <div id="formSheet" class="form-sheet is-desktop">
+          <div id="formGrid" class="form-grid" role="list"></div>
+          <div id="emptyState" class="empty-state" hidden>
+            <p>هنوز فیلدی اضافه نشده است.</p>
+            <span>یک کنترلر را از پنل کناری بکشید یا روی آن کلیک کنید.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- End Panel: Unified Field Inspector -->
+      <aside class="panel inspector-panel" aria-label="تنظیمات فیلد">
+        <div class="panel-header">
+          <h2 class="panel-title">تنظیمات فیلد</h2>
+          <span id="selectedTypeBadge" class="type-pill">متن تک‌خطی</span>
+        </div>
+
+        <div id="inspectorBody" class="inspector-body">
+          <div class="insp-section">
+            <div class="field-group">
+              <div class="label-row">
+                <label for="propLabel">نام فیلد</label>
+                <button id="langToggleBtn" type="button" class="lang-chip" title="تغییر زبان برچسب">FA</button>
+              </div>
+              <input id="propLabel" type="text" />
+            </div>
+
+            <div class="field-group">
+              <label for="propDesc">توضیحات / راهنما</label>
+              <textarea id="propDesc" rows="2" placeholder="متن راهنمای زیر فیلد..."></textarea>
+            </div>
+
+            <div class="field-group">
+              <label>عرض فیلد در دسکتاپ</label>
+              <div class="span-toggle" role="group" aria-label="عرض فیلد">
+                <button type="button" class="span-btn" data-span="1">نیم‌عرض (۱/۲)</button>
+                <button type="button" class="span-btn" data-span="2">تمام‌عرض (۱/۱)</button>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label>رنگ تاکید</label>
+              <div id="colorSwatches" class="swatches" role="radiogroup" aria-label="رنگ تاکید"></div>
+            </div>
+          </div>
+
+          <div class="insp-section">
+            <div class="section-label">تنظیمات گردشکار</div>
+
+            <div class="two-col-inputs">
+              <div class="field-group">
+                <label for="propOrder">ترتیب</label>
+                <input id="propOrder" type="text" readonly class="is-readonly" />
+              </div>
+              <div class="field-group">
+                <label for="propPrintCode">کد چاپ</label>
+                <input id="propPrintCode" type="text" placeholder="مثال: P-01" />
+              </div>
+            </div>
+
+            <div class="two-col-inputs">
+              <div class="field-group">
+                <label for="propCommand">دستور</label>
+                <select id="propCommand">
+                  <option value="">بدون دستور</option>
+                  <option value="sample1">نمونه ۱</option>
+                  <option value="sample2">نمونه ۲</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="propWfBox">نام WfBox مجاز</label>
+                <input id="propWfBox" type="text" placeholder="اختیاری" />
+              </div>
+            </div>
+
+            <div class="checks-list">
+              <label class="check-item">
+                <input type="checkbox" data-flag="required" />
+                <span>اجباری در گردشکار</span>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" data-flag="editableReceiver" />
+                <span>قابل ویرایش توسط گیرنده</span>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" data-flag="editableWorkflow" />
+                <span>قابل ویرایش در گردشکار</span>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" data-flag="showInAlert" />
+                <span>نمایش در هشدار</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div id="inspectorEmpty" class="inspector-empty" hidden>
+          یک فیلد را از بوم انتخاب کنید تا تنظیمات آن نمایش داده شود.
+        </div>
+
+        <div class="inspector-footer">
+          <button id="deleteFieldBtn" type="button" class="btn btn-danger-ghost">حذف فیلد</button>
+        </div>
+      </aside>
+    </main>
   </div>
-</div>
-</main>
 
-<dialog id="pvd" class="pv">
-  <div class="mh"><div><h2>پیش‌نمایش زنده</h2><p>همین چیدمان در کلاینت نمایش داده می‌شود. توی فیلدها می‌توانی تایپ کنی و پنجره را کوچک و بزرگ کنی.</p></div><button class="btn" id="px" aria-label="بستن">✕</button></div>
-  <div class="mb"><div class="seg" id="vs" style="justify-self:start"><button data-v="" class="on">خودکار</button><button data-v="v1">تبلت</button><button data-v="v2">موبایل</button></div><div class="fr" id="frp"><div class="g12 live" id="cvp"></div></div></div>
-</dialog>
+  <!-- Live Preview Dialog -->
+  <dialog id="previewDialog" class="preview-dialog">
+    <div class="preview-header">
+      <div class="preview-title-area">
+        <strong>پیش‌نمایش زنده فرم</strong>
+        <span id="previewMetaTag" class="status-pill">دسکتاپ · RTL</span>
+      </div>
+      <div class="preview-controls">
+        <div class="segmented" role="group" aria-label="حالت پیش‌نمایش">
+          <button type="button" class="seg-btn is-active" data-pv-device="desktop">دسکتاپ</button>
+          <button type="button" class="seg-btn" data-pv-device="mobile">موبایل</button>
+        </div>
+        <button id="closePreviewBtn" type="button" class="btn-icon" aria-label="بستن پیش‌نمایش">✕</button>
+      </div>
+    </div>
+    <div class="preview-body">
+      <form id="livePreviewForm" class="preview-sheet is-desktop" onsubmit="return false;"></form>
+    </div>
+  </dialog>
 
-<dialog id="md">
-  <div class="mh"><div><h2>توضیحات کامل طرح فرم‌ساز</h2><p>از تنظیمات تا کشیدن و جابه‌جایی. هر بخش را باز کن و بخوان.</p></div><button class="btn" id="mx" aria-label="بستن">✕</button></div>
-  <div class="mb">
-    <details class="dt" open><summary>۱. نمای کلی صفحه</summary><div class="bdy"><ul>
-      <li><b>ستون راست:</b> لیست کنترلرها با جستجو، دسته‌بندی و راهنمای کوتاه (موس را روی هر کنترلر نگه دار). دکمه‌ی <b>⚙ تنظیمات</b> بالای صفحه این ستون را به پنل «ظاهر فیلد» تبدیل می‌کند و «› کنترلرها» برمی‌گرداند.</li>
-      <li><b>ستون وسط:</b> خود فرم. بالایش آیکون چشم (پیش‌نمایش) و کلیدهای دسکتاپ، تبلت و موبایل است.</li>
-      <li><b>ستون چپ:</b> مشخصات فیلد انتخاب‌شده، و پایینش دکمه‌های ذخیره و ویرایش.</li>
-      <li>صفحه ریسپانسیو است: روی عرض متوسط دو ستون و روی موبایل سه بخش زیر هم می‌شوند.</li></ul></div></details>
+  <!-- Shamsi & Qamari Date Picker Modal -->
+  <dialog id="datePickerDialog" class="date-dialog" aria-label="انتخاب تاریخ شمسی و قمری">
+    <div class="date-modal-head">
+      <div class="date-month-titles">
+        <strong id="calShamsiTitle">دی ۱۴۰۵</strong>
+        <span id="calQamariTitle" class="qamari-subtitle">رجب ۱۴۴۸ هجری قمری</span>
+      </div>
+      <div class="date-nav-btns">
+        <button id="calPrevMonth" type="button" class="btn-icon" title="ماه قبل">‹</button>
+        <button id="calTodayBtn" type="button" class="mini-pill-btn">امروز</button>
+        <button id="calNextMonth" type="button" class="btn-icon" title="ماه بعد">›</button>
+        <button id="calCloseBtn" type="button" class="btn-icon" aria-label="بستن">✕</button>
+      </div>
+    </div>
+    <div class="date-weekdays">
+      <span>ش</span><span>ی</span><span>د</span><span>س</span><span>چ</span><span>پ</span><span>ج</span>
+    </div>
+    <div id="calGrid" class="date-grid"></div>
+    <div class="date-modal-foot">
+      <span id="calSelectedSummary" class="date-summary">یک روز را انتخاب کنید</span>
+    </div>
+  </dialog>
 
-    <details class="dt" open><summary>۲. ساخت فیلد</summary><div class="bdy"><ul>
-      <li>کنترلر را از ستون راست بکش روی فرم و رها کن. فیلد همان‌جا ساخته می‌شود و نامش در ستون چپ آماده‌ی تایپ است.</li>
-      <li>روی لمس (که درگ ندارد) روی کنترلر کلیک کن. فیلد ته فرم اضافه می‌شود و بعد با دکمه‌های جهت‌دار جابه‌جا می‌شود.</li>
-      <li>دیگر برای هر فیلد پنجره‌ی Add New Column باز نمی‌شود.</li></ul></div></details>
-
-    <details class="dt" open><summary>۳. مشخصات فیلد (ستون چپ)</summary><div class="bdy"><p>روی هر فیلد کلیک کن تا مشخصاتش پر شود. همان گزینه‌های پنجره‌ی فعلی:</p><ul>
-      <li><b>نام</b> با کلید FA/EN برای نام فارسی و انگلیسی</li>
-      <li><b>ترتیب</b>: خودکار، از جای فیلد ساخته می‌شود (۱۰، ۲۰، ۳۰ …) و دستی تایپ نمی‌شود</li>
-      <li><b>توضیحات، دستور، کد چاپ، نام WfBox مجاز</b></li>
-      <li><b>قابل ویرایش توسط گیرنده، اجباری در گردش‌کار، قابل ویرایش در گردش‌کار، نمایش در هشدار</b>. «اجباری در گردش‌کار» روی فرم ستاره‌ی قرمز می‌گذارد.</li></ul></div></details>
-
-    <details class="dt" open><summary>۴. تنظیمات ⚙ (ظاهر فیلد)</summary><div class="bdy"><ul>
-      <li><b>عرض:</b> اسلایدر ۱ تا ۱۲ ستون، جدا برای دسکتاپ، تبلت و موبایل (مثل <span class="k">col-lg-6</span> در بوت‌استرپ).</li>
-      <li><b>رنگ:</b> پنج رنگ یا بدون رنگ. همان لحظه روی فرم دیده می‌شود.</li>
-      <li><b>↑ ↓ → ←:</b> جابه‌جایی فیلد با کلیک، مخصوص لمس. اگر به فیلدی برخورد کند، جا را با آن تقسیم می‌کند.</li>
-      <li><b>حذف فیلد.</b> ردیف خالی‌شده خودکار حذف می‌شود.</li></ul></div></details>
-
-    <details class="dt" open><summary>۵. جابه‌جایی با کشیدن</summary><div class="bdy"><p>موقع کشیدن یک کادر خط‌چین آبی نشان می‌دهد فیلد کجا و با چه عرضی می‌نشیند.</p><ul>
-      <li><b>جای خالی کافی:</b> فیلد دقیقاً همان‌جا می‌نشیند. هیچ فیلد دیگری تغییر نمی‌کند و جای قبلی خالی می‌ماند.</li>
-      <li><b>جا کم:</b> فیلد به اندازه‌ی جای خالی ردیف کوچک می‌شود. مثلاً ۱۲ کنار ۶ می‌شود ۶ و هر دو کنار هم می‌نشینند.</li>
-      <li><b>جای خالی کمتر از ۳ ستون:</b> فیلد کناری و فیلد تو هر دو کوچک می‌شوند. مثلاً ۱۲ روی دو فیلد ۶ می‌شود سه فیلد کنار هم.</li>
-      <li><b>سمت قرارگیری:</b> روی نیمه‌ی راست فیلد کناری رها کنی سمت راست می‌نشیند و روی نیمه‌ی چپ سمت چپ.</li>
-      <li><b>ردیف جدید:</b> لبه‌ی بالا یا پایین یک ردیف (حدود ۲۰٪ ارتفاعش) را هدف بگیر. یک خط آبی نازک می‌بینی و فیلد در ردیف جدا می‌نشیند.</li>
-      <li>اگر به هیچ شکلی جا نشد، فیلدهای کناری به ردیف بعد می‌روند.</li></ul></div></details>
-
-    <details class="dt" open><summary>۶. تغییر اندازه</summary><div class="bdy"><ul>
-      <li>با <b>دسته‌ی لبه‌ی</b> فیلد (یا اسلایدر) عرض را عوض کن. برچسب <span class="k">col-lg-N</span> هنگام انتخاب روی فیلد دیده می‌شود.</li>
-      <li><b>پهن‌تر:</b> فیلد کناری خودش کوچک می‌شود. اگر اصلاً جا نباشد (مثلاً ۱۲ کامل) به ردیف بعد می‌رود.</li>
-      <li><b>کوچک‌تر:</b> فیلد کناری سر جایش می‌ماند و جای خالی ایجاد می‌شود.</li></ul></div></details>
-
-    <details class="dt" open><summary>۷. دسکتاپ، تبلت، موبایل</summary><div class="bdy"><ul>
-      <li>هر اندازه چیدمان جدا دارد: دسکتاپ ۹۹۲ به بالا، تبلت ۵۷۶ تا ۹۹۱ و موبایل زیر ۵۷۶ (مثل بوت‌استرپ).</li>
-      <li>تا وقتی تبلت و موبایل را دستی عوض نکرده‌ای، <b>خودکارند</b>: تبلت همان دسکتاپ و موبایل همه زیر هم و تمام‌عرض.</li>
-      <li>با اولین تغییر در یکی از آن‌ها، برچسب «دستی» می‌شود. دکمه‌ی <b>بازنشانی از دسکتاپ</b> دوباره خودکارش می‌کند.</li>
-      <li>متن و ورودی‌ها هیچ‌وقت از کادر فیلد بیرون نمی‌زنند.</li></ul></div></details>
-
-    <details class="dt" open><summary>۸. پیش‌نمایش (آیکون چشم)</summary><div class="bdy"><ul>
-      <li>همان چیدمان را با <b>کنترل‌های واقعی</b> نشان می‌دهد: متن، تاریخ، لیست، کلید، جدول و فایل. می‌شود توش تایپ کرد.</li>
-      <li>کلیدهای خودکار، تبلت و موبایل دارد. در حالت خودکار با کوچک و بزرگ کردن پنجره، چیدمان واقعاً عوض می‌شود.</li>
-      <li>کلاینت هم باید دقیقاً همین رندر را داشته باشد.</li></ul></div></details>
-
-    <details class="dt" open><summary>۹. ذخیره و ویرایش</summary><div class="bdy"><ul>
-      <li><b>ذخیره</b> همه‌چیز را قفل می‌کند و <b>ویرایش</b> دوباره باز می‌کند. پیش‌نمایش و کلیدهای اندازه در حالت قفل هم کار می‌کنند.</li></ul></div></details>
-
-    <details class="dt" open><summary>۱۰. برای تیم فنی</summary><div class="bdy">
-      <p>برای هر فیلد، علاوه بر مشخصاتی که الان ذخیره می‌شود، این‌ها باید ذخیره شوند (نمونه‌ی ساختار، نام‌ها فرضی است):</p>
-<pre>{
-  "type": "date",
-  "name": { "fa": "تاریخ شروع", "en": "" },
-  "color": "b",
-  "layout": {
-    "lg": { "row": 1, "col": 7, "w": 6 },
-    "md": { "row": 1, "col": 7, "w": 6 },
-    "sm": { "row": 2, "col": 1, "w": 12 }
-  }
-}</pre>
-      <ul><li><span class="tag ok">از قبل ذخیره می‌شود</span> نوع کنترلر، ترتیب و مشخصات فیلد</li>
-      <li><span class="tag be">نیاز به بک‌اند</span> رنگ و چیدمان (ردیف، ستون شروع و عرض برای هر اندازه)</li>
-      <li><span class="tag be">نیاز به کلاینت</span> رندر همین شبکه‌ی ۱۲ستونی با قاعده‌های بالا</li></ul>
-      <p><b>محدودیت‌های این نمونه:</b> دکمه‌ی ذخیره به API وصل نیست، لیست گزینه‌های «دستور» ساختگی است و فرم نمونه (درخواست مرخصی) فقط برای نمایش است.</p></div></details>
-  </div>
-</dialog>
-
-<script>
-(function(){
-var P=[['متن تک‌خطی','متن','Aa','box','ورودی کوتاه برای نام، عنوان یا کد'],['متن غنی','متن','¶','area','ویرایشگر قالب‌دار برای توضیحات'],
-['عدد','عدد و تاریخ','12','box','فقط عدد، با حداقل و حداکثر'],['تاریخ شمسی','عدد و تاریخ','شم','box','انتخاب تاریخ با تقویم فارسی'],
-['لیست انتخابی','انتخاب','▾','sel','انتخاب یک گزینه از فهرست'],['بله / خیر','انتخاب','✓','yn','کلید دوحالته'],
-['جستجوی مقدار','انتخاب','⌕','sel','مقدار از جدول دیگری می‌آید'],['انتخاب پست','انتخاب','@','sel','انتخاب یک یا چند سمت سازمانی'],
-['جدول','جدول و فایل','▦','tbl','جدول با ردیف‌های قابل افزودن'],['پیوست فایل','جدول و فایل','⎘','file','بارگذاری یک یا چند فایل'],
-['تصویر','جدول و فایل','▣','file','نمایش یا بارگذاری عکس'],['نقشه','جدول و فایل','⌖','file','انتخاب موقعیت روی نقشه'],
-['بخش','ساختار','§','sec','عنوان بخش برای جدا کردن فیلدها'],['عنوان','ساختار','H','sec','متن عنوان داخل فرم']];
-var BN={lg:'دسکتاپ',md:'تبلت',sm:'موبایل'},BH={lg:'عرض‌ها برای صفحه‌ی بزرگ (۹۹۲ به بالا)',md:'عرض‌ها برای تبلت (۵۷۶ تا ۹۹۱)',sm:'عرض‌ها برای موبایل (زیر ۵۷۶)'};
-var F=[],sel=null,uid=0,tgt=null,cat='همه',mode='pal',lang='fa',lk=false,bp='lg',rz=null,auto={md:true,sm:true},dg=null;
-function $(i){return document.getElementById(i)}
-function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
-function nm(f){return f.nm[lang]||f.nm.fa||f.nm.en||'بدون نام'}
-function id2f(i){return F.filter(function(x){return x.id===+i})[0]}
-function cur(){return id2f(sel)}
-function dw(i){var k=P[i][3];return k==='box'||k==='sel'||k==='yn'?6:12}
-function mk(i){var p=P[i];return{id:++uid,g:p[2],k:p[3],nm:{fa:p[0],en:''},desc:'',cmd:'',pc:'',wfb:'',ebr:false,rwf:false,ewf:false,al:false,c:'',dw:dw(i),l:{}}}
-function sty(f){var s='';['lg','md','sm'].forEach(function(b){var l=f.l[b],k=b[0];s+='--'+k+'r:'+l.r+';--'+k+'c:'+l.c+';--'+k+'w:'+l.w+';'});return s}
-function sync(){[].forEach.call(cv.querySelectorAll('.fd'),function(c){var f=id2f(c.dataset.id);if(f)c.setAttribute('style',sty(f))})}
-function cmp(b){return function(x,y){return x.l[b].r-y.l[b].r||x.l[b].c-y.l[b].c}}
-function derive(){if(auto.md)F.forEach(function(f){var l=f.l.lg;f.l.md={r:l.r,c:l.c,w:l.w}});
-if(auto.sm)F.slice().sort(cmp('lg')).forEach(function(f,i){f.l.sm={r:i+1,c:1,w:12}})}
-function bottom(b,f,w){var m=0;F.forEach(function(x){if(x!==f&&x.l[b])m=Math.max(m,x.l[b].r)});f.l[b]={r:m+1,c:1,w:w}}
-function resolve(b,first){var done=first?[first]:[],o=F.filter(function(x){return x!==first}).sort(cmp(b));
-o.forEach(function(it){var l=it.l[b];while(done.some(function(p){var q=p.l[b];return q.r===l.r&&q.c<l.c+l.w&&l.c<q.c+q.w}))l.r++;done.push(it)});
-var rs=[],m={};F.forEach(function(x){if(rs.indexOf(x.l[b].r)<0)rs.push(x.l[b].r)});rs.sort(function(a,c){return a-c});rs.forEach(function(r,i){m[r]=i+1});F.forEach(function(x){x.l[b].r=m[x.l[b].r]})}
-function edit(f,b,r,c,w){if(b!=='lg')auto[b]=false;f.l[b]={r:r,c:Math.max(1,Math.min(c,13-w)),w:w};resolve(b,f);if(b==='lg')derive();else frame()}
-function plan(f,b,r,c,w,pc,keep){if(pc===undefined)pc=c;c=Math.max(1,Math.min(c,13-w));
-var row=F.filter(function(x){return x!==f&&x.l[b]&&x.l[b].r===r}).sort(cmp(b));
-if(!row.some(function(x){var q=x.l[b];return q.c<c+w&&c<q.c+q.w}))return{free:true,c:c,w:w};
-var list=row.slice(),i=0;
-while(i<list.length&&list[i].l[b].c+list[i].l[b].w/2<pc+.5)i++;
-list.splice(i,0,f);
-function sum(a){return a.reduce(function(s,v){return s+v},0)}
-function shrink(ws,skip,cap){var t=sum(ws);while(t>cap){var k=-1,m=1;ws.forEach(function(v,j){if(j!==skip&&v>m){m=v;k=j}});if(k<0)return false;ws[k]--;t--}return true}
-var out=[],x;
-if(keep){var aft=list.slice(i+1),aw=aft.map(function(a){return a.l[b].w});
-if(!shrink(aw,-1,12-(c+w-1)))return{free:true,c:c,w:w};
-out.push({f:f,c:c,w:w});x=c+w;aft.forEach(function(a,j){out.push({f:a,c:x,w:aw[j]});x+=aw[j]});return{free:false,c:c,w:w,out:out}}
-var S=sum(row.map(function(o){return o.l[b].w})),wd=w;
-if(S+w>12)wd=12-S>=3?12-S:Math.min(w,6);
-var ws=list.map(function(o){return o===f?wd:o.l[b].w});
-if(!shrink(ws,i,12))return{free:true,c:c,w:w};
-x=Math.max(1,Math.min(list[0]===f?c:list[0].l[b].c,13-sum(ws)));
-list.forEach(function(o,j){out.push({f:o,c:x,w:ws[j]});x+=ws[j]});
-return{free:false,c:out[i].c,w:out[i].w,out:out}}
-function fit(f,b,r,c,w,m,pc,keep){if(b!=='lg')auto[b]=false;
-if(m==='a'||m==='b'){F.forEach(function(x){if(x!==f&&x.l[b].r>=r)x.l[b].r++});f.l[b]={r:r,c:Math.max(1,Math.min(c,13-w)),w:w}}
-else{var p=plan(f,b,r,c,w,pc,keep);if(p.free)f.l[b]={r:r,c:p.c,w:p.w};else p.out.forEach(function(o){o.f.l[b]={r:r,c:o.c,w:o.w}})}
-resolve(b,f);if(b==='lg')derive();else frame()}
-function nudge(f,dr,dx){var l=f.l[bp],c=Math.max(1,Math.min(l.c+(rtl()?-dx:dx),13-l.w));fit(f,bp,Math.max(1,l.r+dr),c,l.w,'i',c)}
-function tidy(){['lg','md','sm'].forEach(function(b){resolve(b,null)});derive()}
-function addNew(i){var f=mk(i);F.push(f);['lg','md','sm'].forEach(function(b){bottom(b,f,b==='sm'?12:f.dw)});derive();sel=f.id;draw();sp();ap();if($('nm'))$('nm').focus()}
-
-function ctl(f){var k=f.k;
-if(k==='sec')return '<div class="sec"></div>';
-if(k==='yn')return '<div class="tg"><i></i></div>';
-if(k==='tbl')return '<div class="mt"><u></u><u></u><u></u><u></u><u></u><u></u></div>';
-if(k==='file')return '<div class="fz">'+f.g+' فایل را اینجا رها کنید</div>';
-if(k==='area')return '<div class="bx t"></div>';
-return '<div class="bx"><span>'+(k==='sel'?'▾':f.g)+'</span></div>'}
-function lab(f){return esc(nm(f))+(f.rwf?' <span class="rq">*</span>':'')}
-function card(f){var on=sel===f.id;return '<div class="fd'+(f.k==='sec'?' sc':'')+(f.c?' k-'+f.c:'')+(on?' on':'')+'" style="'+sty(f)+'" draggable="true" data-id="'+f.id+'"><span class="h">⋮⋮</span><label>'+lab(f)+'</label>'+ctl(f)+(on?'<span class="cn">col-'+bp+'-'+f.l[bp].w+'</span>':'')+'<i class="rz" aria-hidden="true"></i></div>'}
-function live(f){var k=f.k,c;
-if(k==='sec')c='<div class="sec"></div>';
-else if(k==='yn')c='<label class="tw"><input type="checkbox" aria-label="'+esc(nm(f))+'"><i></i></label>';
-else if(k==='sel')c='<select class="in"><option>انتخاب کنید</option><option>گزینه ۱</option><option>گزینه ۲</option></select>';
-else if(k==='area')c='<textarea class="in" rows="3"></textarea>';
-else if(k==='tbl')c='<table class="tb"><tr><th>ستون ۱</th><th>ستون ۲</th></tr><tr><td><input class="in"></td><td><input class="in"></td></tr><tr><td><input class="in"></td><td><input class="in"></td></tr></table>';
-else if(k==='file')c='<input class="in" type="file">';
-else c='<input class="in" type="'+(f.g==='12'?'number':'text')+'" placeholder="'+(f.g==='شم'?'۱۴۰۵/۰۹/۲۳':'')+'">';
-return '<div class="fd'+(f.k==='sec'?' sc':'')+(f.c?' k-'+f.c:'')+'" style="cursor:default;'+sty(f)+'"><label>'+lab(f)+'</label>'+c+'</div>'}
-var cv=$('cv');
-function draw(){cv.innerHTML=F.length?F.map(card).join(''):'<div class="dz">یک کنترلر را از کنار بکش و اینجا رها کن</div>'}
-function frame(){cv.className='g12 b-'+bp;$('fr').className='fr'+(bp==='md'?' w1':bp==='sm'?' w2':'');$('bpn').textContent=BH[bp]+(bp==='lg'?'':auto[bp]?' · خودکار از دسکتاپ':' · دستی');$('rs').hidden=bp==='lg'||auto[bp];[].forEach.call($('bps').children,function(x){x.classList.toggle('on',x.dataset.b===bp)})}
-function sp(){var f=cur(),el=$('spf'),d=lk?' disabled':'';
-if(!f){el.innerHTML='<h3>مشخصات فیلد</h3><p class="hint">یک کنترلر را بکش وسط فرم، یا روی یک فیلد کلیک کن تا مشخصاتش را پر کنی.</p>';return}
-function ck(k,t){return '<label class="ck"><input type="checkbox" data-k="'+k+'"'+(f[k]?' checked':'')+d+'> '+t+'</label>'}
-var cm=['','نمونه ۱','نمونه ۲'].map(function(o){return '<option'+(f.cmd===o?' selected':'')+'>'+o+'</option>'}).join('');
-el.innerHTML='<h3>مشخصات فیلد</h3><div class="g2"><div>نام<div class="nm"><input class="in" id="nm" type="text" value="'+esc(f.nm[lang]||'')+'"'+d+'><button class="btn" id="lg" aria-label="تغییر زبان نام">'+lang.toUpperCase()+'</button></div></div>'
-+'<div>ترتیب<div class="ov">'+(F.slice().sort(cmp('lg')).indexOf(f)+1)*10+' · خودکار</div></div>'
-+'<label>توضیحات<textarea class="in" id="ds" rows="2"'+d+'>'+esc(f.desc)+'</textarea></label>'
-+'<label>دستور<select class="in" id="cm"'+d+'>'+cm+'</select></label>'
-+'<label>کد چاپ<input class="in" id="pc" type="text" value="'+esc(f.pc)+'"'+d+'></label>'
-+'<label>نام WfBox مجاز<input class="in" id="wb" type="text" value="'+esc(f.wfb)+'"'+d+'></label>'
-+ck('ebr','قابل ویرایش توسط گیرنده')+ck('rwf','اجباری در گردش‌کار')+ck('ewf','قابل ویرایش در گردش‌کار')+ck('al','نمایش در هشدار')+'</div>'}
-function ap(){var f=cur(),el=$('pl');
-if(!f){el.innerHTML='<p class="hint">یک فیلد را روی فرم انتخاب کن.</p>';return}
-var sw=['','b','g','a','r','v'].map(function(c){return '<button class="sw'+(f.c===c?' on':'')+'" data-c="'+c+'" aria-label="رنگ فیلد" style="background:'+(c?'var(--y'+c+')':'var(--sf)')+'"></button>'}).join('');
-var rw=['lg','md','sm'].map(function(b){return '<div class="rw"><span>'+BN[b]+'</span><input type="range" min="1" max="12" value="'+f.l[b].w+'" data-b="'+b+'" aria-label="عرض '+BN[b]+'"><code>col-'+b+'-'+f.l[b].w+'</code></div>'}).join('');
-el.innerHTML='<h3>ظاهر فیلد</h3><div class="pl">عرض (از ۱۲ ستون)</div>'+rw+'<div class="pl" style="margin-top:10px">رنگ</div><div class="tools">'+sw+'</div><div class="tools"><button class="btn" data-n="-1,0">↑ بالا</button><button class="btn" data-n="1,0">↓ پایین</button><button class="btn" data-n="0,1">→ راست</button><button class="btn" data-n="0,-1">← چپ</button></div><button class="btn" id="dl2">حذف فیلد</button>'}
-function pick(i){sel=i;draw();sp();ap()}
-function side(){$('pa').hidden=mode!=='pal';$('st').hidden=mode!=='set';$('gr').classList.toggle('on',mode==='set')}
-function ft(){$('win').classList.toggle('lk',lk);$('sv').disabled=lk;$('ed').disabled=!lk;$('stt').textContent=lk?'ذخیره شد':'در حال ویرایش'}
-
-var M={ds:'desc',pc:'pc',wb:'wfb'},spe=$('spf');
-spe.addEventListener('input',function(e){var f=cur(),i=e.target.id;if(!f)return;if(i==='nm')f.nm[lang]=e.target.value;else if(M[i])f[M[i]]=e.target.value;else return;draw()});
-spe.addEventListener('change',function(e){var f=cur(),t=e.target;if(!f)return;if(t.dataset.k)f[t.dataset.k]=t.checked;else if(t.id==='cm')f.cmd=t.value;else return;draw()});
-spe.addEventListener('click',function(e){if(e.target.id==='lg'){lang=lang==='fa'?'en':'fa';draw();sp()}});
-var pl=$('pl');
-pl.addEventListener('input',function(e){var f=cur(),b=e.target.dataset.b;if(!f||!b)return;fit(f,b,f.l[b].r,f.l[b].c,+e.target.value,'i',f.l[b].c,true);e.target.nextElementSibling.textContent='col-'+b+'-'+e.target.value;draw()});
-pl.addEventListener('click',function(e){var b=e.target.closest('button'),f=cur();if(!b||!f)return;
-if(b.dataset.c!==undefined)f.c=b.dataset.c;
-else if(b.dataset.n){var n=b.dataset.n.split(',');nudge(f,+n[0],+n[1])}
-else if(b.id==='dl2'){F=F.filter(function(x){return x!==f});sel=null;tidy()}else return;draw();ap();sp()});
-$('bk').onclick=function(){mode='pal';side()};
-$('gr').onclick=function(){mode=mode==='set'?'pal':'set';ap();side()};
-$('sv').onclick=function(){lk=true;ft();sp()};
-$('ed').onclick=function(){lk=false;ft();sp()};
-$('rs').onclick=function(){auto[bp]=true;derive();frame();draw()};
-$('bps').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;bp=b.dataset.b;frame();draw()});
-
-function clr(){[].forEach.call(cv.querySelectorAll('.bf,.af'),function(x){x.classList.remove('bf','af')})}
-function rtl(){return getComputedStyle(cv).direction==='rtl'}
-cv.addEventListener('click',function(e){var c=e.target.closest('.fd');if(c&&!rz)pick(+c.dataset.id)});
-cv.addEventListener('dragstart',function(e){var c=e.target.closest('.fd');if(!c)return;var f=id2f(c.dataset.id);dg={id:f.id,w:f.l[bp].w};e.dataTransfer.setData('text/plain','mv');e.dataTransfer.effectAllowed='copyMove'});
-var ms=$('ms'),gk='';
-function ghost(t){var g=cv.querySelector('.gh');if(!t){if(g)g.remove();return}if(!g){g=document.createElement('div');g.appendChild(document.createElement('i'));cv.appendChild(g)}
-if(t.m!=='i'){g.className='gh ln'+(t.ga==='end'?' e':'');g.style.gridRow=t.gr;g.style.gridColumn='1 / -1'}
-else{var pf=dg.id?id2f(dg.id):(dg.ph=dg.ph||{l:{}}),p=plan(pf,bp,t.r,t.c,dg.w,t.pc);g.className='gh';g.style.gridRow=t.r;g.style.gridColumn=p.c+' / span '+p.w}}
-function cellAt(e){if(!dg)return null;var r=cv.getBoundingClientRect(),cs=getComputedStyle(cv),gap=parseFloat(cs.columnGap)||10,cw=(r.width-11*gap)/12,x=rtl()?r.right-e.clientX:e.clientX-r.left,y=e.clientY-r.top,pc=Math.max(1,Math.min(12,Math.floor(x/(cw+gap))+1)),acc=0,i,rows=cs.gridTemplateRows==='none'?[]:cs.gridTemplateRows.split(' ').map(parseFloat).filter(function(v){return v===v});
-for(i=0;i<rows.length;i++){if(y<acc+rows[i]+gap/2)break;acc+=rows[i]+gap}
-var t=i<rows.length?(y-acc)/rows[i]:.5,m=i>=rows.length?'i':t<.2?'a':t>.8?'b':'i',R=Math.max(1,Math.min(i+1,rows.length+1));
-return{r:m==='b'?R+1:R,gr:R,ga:m==='a'?'start':m==='b'?'end':'',m:m,pc:pc,c:Math.min(pc,13-dg.w)}}
-ms.addEventListener('dragover',function(e){if(!dg)return;e.preventDefault();var t=cellAt(e),k=t?t.m+t.r+'-'+t.c+'-'+t.pc:'';if(k!==gk){gk=k;ghost(t)}});
-ms.addEventListener('dragleave',function(e){if(!ms.contains(e.relatedTarget)){gk='';ghost(null)}});
-ms.addEventListener('drop',function(e){if(!dg)return;e.preventDefault();var t=cellAt(e)||{r:1,c:1,pc:1,m:'i'},nw=!dg.id,f;ghost(null);gk='';
-if(nw){f=mk(dg.i);F.push(f);['lg','md','sm'].forEach(function(b){bottom(b,f,b==='sm'?12:f.dw)});derive()}else f=id2f(dg.id);
-fit(f,bp,t.r,t.c,f.l[bp].w,t.m,t.pc);sel=f.id;dg=null;draw();sp();ap();if(nw&&$('nm'))$('nm').focus()});
-document.addEventListener('dragend',function(){ghost(null);gk='';dg=null});
-cv.addEventListener('pointerdown',function(e){var h=e.target.closest('.rz');if(!h)return;var c=h.closest('.fd'),f=id2f(c.dataset.id);if(!f)return;
-c.draggable=false;h.setPointerCapture(e.pointerId);rz={f:f,c:c,x:e.clientX,s:f.l[bp].w,cw:(cv.clientWidth+10)/12,d:rtl()?-1:1};
-if(sel!==f.id){sel=f.id;sp();ap()}e.preventDefault()});
-cv.addEventListener('pointermove',function(e){if(!rz)return;var l=rz.f.l[bp],v=Math.max(1,Math.min(13-l.c,rz.s+Math.round(rz.d*(e.clientX-rz.x)/rz.cw)));
-if(v!==l.w){fit(rz.f,bp,l.r,l.c,v,'i',l.c,true);sync();var q=rz.c.querySelector('.cn');if(q)q.textContent='col-'+bp+'-'+v;if(mode==='set')ap()}});
-function rzEnd(){if(!rz)return;rz=null;draw()}
-cv.addEventListener('pointerup',rzEnd);cv.addEventListener('pointercancel',rzEnd);
-
-var C=['همه'].concat(P.map(function(p){return p[1]}).filter(function(v,i,a){return a.indexOf(v)===i}));
-C.forEach(function(c){var b=document.createElement('button');b.className='btn'+(c==='همه'?' on':'');b.textContent=c;
-b.onclick=function(){cat=c;[].forEach.call($('cats').children,function(x){x.classList.toggle('on',x===b)});pal()};$('cats').appendChild(b)});
-function pal(){var s=$('q').value.trim(),h='';
-P.forEach(function(p,i){if((cat==='همه'||p[1]===cat)&&(!s||(p[0]+p[1]+p[4]).indexOf(s)>-1))h+='<div class="ch" draggable="true" tabindex="0" data-i="'+i+'"><b>'+p[2]+'</b>'+p[0]+'<small>'+p[4]+'</small></div>'});
-$('pal').innerHTML=h||'<div class="hint">کنترلری پیدا نشد. عبارت کوتاه‌تری امتحان کن.</div>'}
-$('q').oninput=pal;
-$('pal').addEventListener('dragstart',function(e){var c=e.target.closest('.ch');if(!c)return;var i=+c.dataset.i;dg={id:0,i:i,w:bp==='sm'?12:dw(i)};e.dataTransfer.setData('text/plain','new');e.dataTransfer.effectAllowed='copyMove'});
-$('pal').addEventListener('click',function(e){var c=e.target.closest('.ch');if(!c)return;addNew(+c.dataset.i)});
-$('pal').addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.classList.contains('ch'))e.target.click()});
-
-$('ey').onclick=function(){$('cvp').innerHTML=F.slice().sort(cmp('lg')).map(live).join('');$('pvd').showModal()};
-$('px').onclick=function(){$('pvd').close()};
-$('vs').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;[].forEach.call($('vs').children,function(x){x.classList.toggle('on',x===b)});$('frp').className='fr '+b.dataset.v});
-$('inf').onclick=function(){this.classList.remove('blink');$('md').showModal()};
-$('mx').onclick=function(){$('md').close()};
-
-F=[mk(0),mk(3),mk(4),mk(1)];
-F[0].nm.fa='نام درخواست‌کننده';F[1].nm.fa='تاریخ شروع';F[2].nm.fa='نوع مرخصی';F[3].nm.fa='توضیحات';
-F[2].c='b';sel=F[0].id;[[1,1,6],[1,7,6],[2,1,6],[3,1,12]].forEach(function(q,i){F[i].l.lg={r:q[0],c:q[1],w:q[2]}});derive();
-pal();frame();draw();sp();ap();side();ft();
-})();
-</script>
+  <script src="./app.js"></script>
 </body>
 </html>
